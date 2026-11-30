@@ -76,7 +76,6 @@ a.plan{text-decoration:none}
 .media.cens .pv{filter:blur(30px) brightness(.75);transform:scale(1.15)}
 .media>.cz{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .4s}
 .media.cens>.cz{opacity:1}
-.snd{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
 .plan.tg{justify-content:center;margin-top:14px}
 </style>
 <script data-melo="" async="" src="https://app.melo00.online/t.js" data-presell="858894a8" data-endpoint="https://app.melo00.online"></script></head>
@@ -137,28 +136,22 @@ function render(){
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Milly Rodrigues</b><small>@eumillyrodrigues · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
-    <div class="media" oncontextmenu="return false">${pv}<button class="snd" type="button" data-snd aria-label="Ativar ou desativar som">🔇</button><div class="cz">${ic.lock}<span>${p.type==="video"?"Assine para ver o vídeo completo":"Assine para ver a foto completa"}</span></div></div>
+    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>${p.type==="video"?"Assine para ver o vídeo completo":"Assine para ver a foto completa"}</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}" aria-label="Curtir" aria-pressed="${S.likes.includes(p.id)}">${ic.heart}</button><button class="ib" data-c="1" aria-label="Comentar">${ic.chat}</button><button class="ib" data-tip="1" aria-label="Enviar mimo">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}" aria-label="Salvar" aria-pressed="${S.saved.includes(p.id)}">${ic.bm}</button></div></article>`}).join("");
   applySound();
 }
-let sound=false;
+let sound=true;
 function applySound(){
   document.querySelectorAll("video.pv").forEach(v=>{
     v.muted=v.dataset.mute==="1"?true:!sound;
-    const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;sound=false;v.play().catch(()=>{});syncIcon()});
+    const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})});
   });
-  syncIcon();
 }
-function syncIcon(){document.querySelectorAll(".snd").forEach(b=>b.textContent=sound?"🔊":"🔇")}
 let autoSound=true;
-["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,e=>{
+["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
   if(!autoSound)return;autoSound=false;
-  if(e.target.closest&&e.target.closest("[data-snd]"))return;
   sound=true;applySound();
 },{passive:true}));
-document.addEventListener("click",e=>{
-  const sb=e.target.closest("[data-snd]");if(sb){autoSound=false;sound=!sound;applySound()}
-});
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,.promo-h");if(!t)return;const d=t.dataset;
   if(d.s)window.scrollTo({top:0,behavior:"smooth"});
