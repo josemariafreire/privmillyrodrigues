@@ -111,7 +111,7 @@ a.plan{text-decoration:none}
 const AV="https://pub-e2a19f6c8a2c4e5c9b330c5093df2585.r2.dev/WhatsApp%20Image%202026-11-30%20at%2011.58.25.jpeg";
 const POSTS=[
 {id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"https://pub-7dd3543ef91a447dae59c4a5d9f81ff0.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.24.mp4",d:"Hoje"},
-{id:2,t:"Prévia do privado 🔥",type:"video",blur:10,mute:true,src:"https://pub-f7803e876b4d470b864f963bf4e13af4.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.25.mp4",d:"Ontem"}];
+{id:2,t:"Prévia do privado 🔥",type:"video",blur:0,mute:true,src:"https://pub-f7803e876b4d470b864f963bf4e13af4.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.25.mp4",d:"Ontem"}];
 let S={likes:[],saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ki4vsdown")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("ki4vsdown",JSON.stringify(S))}catch(e){}};
@@ -131,12 +131,13 @@ function render(){
   document.querySelectorAll(".tab")[1].textContent="678 Mídias";
   $("#feed").innerHTML=POSTS.map(p=>{
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
+    const blur=p.type==="video"?(p.blur??10):0;
     const pv=p.type==="video"
-      ?`<video class="pv" data-blur="${p.blur||10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
+      ?`<video class="pv" data-blur="${blur}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Milly Rodrigues</b><small>@eumillyrodrigues · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
-    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>${p.type==="video"?"Assine para ver o vídeo completo":"Assine para ver a foto completa"}</span></div></div>
+    <div class="media${p.type==="video"&&blur===0?" cens":""}" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>${p.type==="video"?"Assine para ver o vídeo completo":"Assine para ver a foto completa"}</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}" aria-label="Curtir" aria-pressed="${S.likes.includes(p.id)}">${ic.heart}</button><button class="ib" data-c="1" aria-label="Comentar">${ic.chat}</button><button class="ib" data-tip="1" aria-label="Enviar mimo">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}" aria-label="Salvar" aria-pressed="${S.saved.includes(p.id)}">${ic.bm}</button></div></article>`}).join("");
   applySound();
 }
@@ -164,7 +165,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("timeupdate",e=>{
   const v=e.target;if(!v.matches||!v.matches("video.pv"))return;
-  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur||10));
+  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur));
 },true);
 render();
 </script>
