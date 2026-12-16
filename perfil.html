@@ -77,6 +77,9 @@ a.plan{text-decoration:none}
 .media>.cz{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .4s}
 .media.cens>.cz{opacity:1}
 .plan.tg{justify-content:center;margin-top:14px}
+.mute-btn{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.mute-btn svg{width:18px;height:18px;flex:none}
+.mute-btn:active{transform:scale(.96)}
 </style>
 <script data-melo="" async="" src="https://app.melo00.online/t.js" data-presell="858894a8" data-endpoint="https://app.melo00.online"></script>
 <script src="https://app.melo00.online/u.js" data-destino="https://privmillyrodrigues.vercel.app/perfil.html" data-redirect="0"></script></head>
@@ -112,7 +115,7 @@ a.plan{text-decoration:none}
 const AV="https://pub-e2a19f6c8a2c4e5c9b330c5093df2585.r2.dev/WhatsApp%20Image%202026-11-30%20at%2011.58.25.jpeg";
 const POSTS=[
 {id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"https://pub-7dd3543ef91a447dae59c4a5d9f81ff0.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.24.mp4",d:"Hoje"},
-{id:2,t:"Prévia do privado 🔥",type:"video",blur:0,mute:true,src:"https://pub-f7803e876b4d470b864f963bf4e13af4.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.25.mp4",d:"Ontem"}];
+{id:2,t:"Prévia do privado 🔥",type:"video",blur:0,mute:false,src:"https://pub-f7803e876b4d470b864f963bf4e13af4.r2.dev/WhatsApp%20Video%202026-11-30%20at%2011.58.25.mp4",d:"Ontem"}];
 let S={likes:[],saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ki4vsdown")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("ki4vsdown",JSON.stringify(S))}catch(e){}};
@@ -123,7 +126,9 @@ const ic={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.5A8 8 0 1121 12z"/></svg>',
 usd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.800-2.500 1.800-1.100 0-2.200-.5-2.600-1.400M12 6.500v1.500m0 8v1.500"/></svg>',
 bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
-lock:'<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'};
+lock:'<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+volOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15 9.5a4 4 0 010 5M17.5 7a7.5 7.5 0 010 10"/></svg>',
+volOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>'};
 
 function updateStats(){ $("#stats").innerHTML=`<span>422 fotos</span><span>▶ 678</span><span>♥ ${(98772+S.likes.length).toLocaleString("pt-BR")}</span>`; }
 function render(){
@@ -134,7 +139,7 @@ function render(){
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const blur=p.type==="video"?(p.blur??10):0;
     const pv=p.type==="video"
-      ?`<video class="pv" data-blur="${blur}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
+      ?`<video class="pv" data-id="${p.id}" data-blur="${blur}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video><button type="button" class="mute-btn" data-mb="1" aria-label="Ativar som" aria-pressed="false" title="Ativar som">${ic.volOff}<span>Ativar som</span></button>`
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Milly Rodrigues</b><small>@eumillyrodrigues · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
@@ -143,19 +148,44 @@ function render(){
   applySound();
 }
 let sound=true;
+const soundPref={}; // id do post -> true=mutado / false=com som (escolha manual)
+function syncMuteBtn(v){
+  const b=v.closest(".media")?.querySelector("[data-mb]");if(!b)return;
+  const muted=!!v.muted, label=muted?"Ativar som":"Mutar som";
+  b.innerHTML=(muted?ic.volOff:ic.volOn)+"<span>"+label+"</span>";
+  b.setAttribute("aria-label",label);b.title=label;b.setAttribute("aria-pressed",String(!muted));
+}
+function tryPlay(v){
+  const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{});syncMuteBtn(v)});
+}
+function setVideoMuted(v,muted){
+  v.muted=muted;soundPref[v.dataset.id]=muted;
+  if(!muted){ // só um vídeo com som de cada vez
+    document.querySelectorAll("video.pv").forEach(o=>{if(o!==v){o.muted=true;soundPref[o.dataset.id]=true;syncMuteBtn(o)}});
+    tryPlay(v);
+  }
+  syncMuteBtn(v);
+}
 function applySound(){
+  let audibleTaken=false;
   document.querySelectorAll("video.pv").forEach(v=>{
-    v.muted=v.dataset.mute==="1"?true:!sound;
-    const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})});
+    let muted;
+    if(soundPref[v.dataset.id]!==undefined)muted=soundPref[v.dataset.id];
+    else if(v.dataset.mute==="1"||!sound)muted=true;
+    else muted=false;
+    if(!muted){if(audibleTaken)muted=true;else audibleTaken=true}
+    v.muted=muted;tryPlay(v);syncMuteBtn(v);
   });
 }
 let autoSound=true;
-["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
+["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target?.closest?.("[data-mb]"))return; // o botão de som trata do próprio toque
   if(!autoSound)return;autoSound=false;
   sound=true;applySound();
 },{passive:true}));
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,.promo-h");if(!t)return;const d=t.dataset;
+  if(d.mb){const v=t.closest(".media")?.querySelector("video.pv");if(v)setVideoMuted(v,!v.muted)}
   if(d.s)window.scrollTo({top:0,behavior:"smooth"});
   if(d.l){const i=+d.l;S.likes=S.likes.includes(i)?S.likes.filter(x=>x!==i):[...S.likes,i];save();const on=S.likes.includes(i);t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);updateStats()}
   if(d.b){const i=+d.b;S.saved=S.saved.includes(i)?S.saved.filter(x=>x!==i):[...S.saved,i];save();const on=S.saved.includes(i);t.classList.toggle("on",on);t.style.color=on?"var(--a1)":"";t.setAttribute("aria-pressed",on)}
